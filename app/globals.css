@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+/* 色系：森林綠 × 苔綠 × 鼠尾草 × 米白，萊姆綠只當點綴 */
+@theme {
+  --color-forest: #0e2419;
+  --color-pine: #163423;
+  --color-moss: #24503a;
+  --color-fern: #4a8460;
+  --color-sage: #a9c4a4;
+  --color-mist: #dde7d6;
+  --color-cream: #f3f1e8;
+  --color-lime: #d3e47c;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), var(--font-sans-tc), "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-serif: var(--font-serif-tc), "Songti TC", "PMingLiU", serif;
+  --font-mono: var(--font-geist-mono), monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-forest);
+}
+
+/* 細緻顆粒質感，讓玻璃與色塊不會太「數位」 */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.18;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
